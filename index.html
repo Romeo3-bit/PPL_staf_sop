@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<!--
+  Layanan Akademik — halaman statis (tanpa backend).
+  Struktur: hero → staf → SOP bertab; perilaku ada di main.js di folder yang sama.
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Layanan Akademik – Informatika UNTAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<!-- Plus Jakarta tidak dipakai class Tailwind di markup saat ini; tetap bisa dipakai nanti untuk utilitas CDN. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  /* Menyamakan token warna/font dengan variabel CSS di styles.css agar kelas Tailwind konsisten dengan tema prodi */
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: "#0C2340",
+          "navy-light": "#1A4472",
+          gold: "#E8A020"
+        },
+        fontFamily: {
+          sans: ["DM Sans", "sans-serif"],
+          display: ["Playfair Display", "serif"]
+        }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-building"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">LAYANAN AKADEMIK</div>
+    <h1>Staf Pendukung &amp;<br/><span class="hl">SOP Akademik</span></h1>
+    <p>Informasi petugas layanan akademik serta prosedur administrasi mahasiswa Program Studi Informatika UNTAN.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat-staf">2</div>
+        <div class="hero-stat-label">Staf Aktif</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat-sop">4</div>
+        <div class="hero-stat-label">Dokumen SOP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--
+  Staf: `data-staff-phone` satu-satu dengan main.js (format tampilan + wa.me).
+  `data-contact-consent="false"` pada salah satu kartu → semua blok .staff-contact-* disembunyikan (kebijakan konsisten).
+-->
+<!-- STAFF SECTION -->
+<div style="background:var(--off-white)">
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag"><span class="dot"></span> Tim Kami</div>
+    <h2 class="section-title">Staf Pendukung</h2>
+    <p class="section-subtitle">Staf yang siap melayani kebutuhan akademik dan operasional laboratorium di Prodi Informatika UNTAN.</p>
+  </div>
+  <div class="staff-grid">
+
+    <!-- Card 1 -->
+    <div class="staff-card reveal reveal-delay-1" data-contact-consent="true" data-staff-phone="6282350250892">
+      <div class="staff-card-header">
+        <!-- onerror: foto opsional; jika 404, lingkaran avatar tetap (tanpa inisial) — lihat styles .staff-avatar -->
+        <div class="staff-avatar"><img src="assets/images/staff-1.jpg" alt="Tuning Rahayu, S.Hat." onerror="this.style.display='none'"/></div>
+        <div>
+          <div class="staff-name">Tuning Rahayu, S.Hat.</div>
+          <div class="staff-role">Staf Administrasi Prodi Informatika</div>
+        </div>
+      </div>
+      <div class="staff-card-body">
+        <div class="staff-info-grid">
+          <div class="staff-info-item"><span class="icon">📍</span><div><span class="label">Lokasi</span><span class="val">Ruang Administrasi Prodi Informatika</span></div></div>
+          <div class="staff-info-item">
+            <span class="icon">🕒</span>
+            <div style="flex:1">
+              <span class="label">Jam Layanan</span>
+              <div class="schedule-list">
+                <div class="schedule-item"><span class="s-day">Sen – Kam</span><span class="s-time">07.30–16.00 WIB <span class="s-break">| istirahat 12.00–13.00 WIB</span></span></div>
+                <div class="schedule-item"><span class="s-day">Jumat</span><span class="s-time">08.00–16.30 WIB <span class="s-break">| istirahat 11.30–13.00 WIB</span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="staff-info-item staff-contact-item"><span class="icon">📞</span><div><span class="label">Kontak WhatsApp</span><span class="val phone-display">-</span></div></div>
+          <div class="staff-info-item staff-contact-item"><span class="icon">✉️</span><div><span class="label">Email</span><span class="val">tuning.rahayu@informatika.untan.ac.id</span></div></div>
+        </div>
+        <div class="staff-divider"></div>
+        <div class="staff-tasks-title">Tugas &amp; Tanggung Jawab</div>
+        <ul class="staff-tasks">
+          <li>Surat menyurat izin prodi</li>
+          <li>Administrasi mahasiswa</li>
+          <li>Informasi berkas akademik</li>
+        </ul>
+      </div>
+      <div class="staff-card-actions staff-contact-actions">
+        <a href="mailto:tuning.rahayu@informatika.untan.ac.id" class="btn-staff btn-staff-email">&#9993; Kirim Email</a>
+        <a href="#" target="_blank" class="btn-staff btn-staff-wa"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Kirim Pesan WA</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="staff-card reveal reveal-delay-2" data-contact-consent="true" data-staff-phone="6281111111111">
+      <div class="staff-card-header">
+        <div class="staff-avatar"><img src="assets/images/staff-2.jpg" alt="Mahyus Safutra, A.Md." onerror="this.style.display='none'"/></div>
+        <div>
+          <div class="staff-name">Mahyus Safutra, A.Md.</div>
+          <div class="staff-role">Petugas Laboratorium Informatika</div>
+        </div>
+      </div>
+      <div class="staff-card-body">
+        <div class="staff-info-grid">
+          <div class="staff-info-item"><span class="icon">📍</span><div><span class="label">Lokasi</span><span class="val">Laboratorium Informatika</span></div></div>
+          <div class="staff-info-item">
+            <span class="icon">🕒</span>
+            <div style="flex:1">
+              <span class="label">Jam Layanan</span>
+              <div class="schedule-list">
+                <div class="schedule-item"><span class="s-day">Sen – Kam</span><span class="s-time">07.30–16.00 WIB <span class="s-break">| istirahat 12.00–13.00 WIB</span></span></div>
+                <div class="schedule-item"><span class="s-day">Jumat</span><span class="s-time">08.00–16.30 WIB <span class="s-break">| istirahat 11.30–13.00 WIB</span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="staff-info-item staff-contact-item"><span class="icon">📞</span><div><span class="label">Kontak WhatsApp</span><span class="val phone-display">-</span></div></div>
+          <div class="staff-info-item staff-contact-item"><span class="icon">✉️</span><div><span class="label">Email</span><span class="val">mahyus@informatika.untan.ac.id</span></div></div>
+        </div>
+        <div class="staff-divider"></div>
+        <div class="staff-tasks-title">Tugas &amp; Tanggung Jawab</div>
+        <ul class="staff-tasks">
+          <li>Pengelolaan laboratorium</li>
+          <li>Dukungan praktikum</li>
+          <li>Peminjaman alat</li>
+        </ul>
+      </div>
+      <div class="staff-card-actions staff-contact-actions">
+        <a href="mailto:mahyus@informatika.untan.ac.id" class="btn-staff btn-staff-email">&#9993; Kirim Email</a>
+        <a href="#" target="_blank" class="btn-staff btn-staff-wa"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Kirim Pesan WA</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!--
+  SOP: tab memakai data-tab / id tab-*; kelas .active mengikuti kontrak di styles.css + main.js.
+  Angka di hero #stat-sop dihitung dari jumlah .tab-btn — tambah/hapus tab harus selaras.
+-->
+<!-- SOP SECTION -->
+<section class="sop-section">
+<div class="sop-inner">
+
+  <div class="section-header reveal">
+    <div class="section-tag"><span class="dot"></span> Prosedur Resmi</div>
+    <h2 class="section-title">SOP Akademik</h2>
+    <p class="section-subtitle">Standar Operasional Prosedur untuk berbagai kebutuhan administrasi akademik mahasiswa.</p>
+  </div>
+
+  <div class="tab-nav-wrap reveal">
+    <ul class="tab-nav">
+      <li><button class="tab-btn active" data-tab="kp"><span class="tab-num">1</span> SOP Kerja Praktek</button></li>
+      <li><button class="tab-btn" data-tab="ft"><span class="tab-num">2</span> SOP Fakultas Teknik</button></li>
+      <li><button class="tab-btn" data-tab="ta"><span class="tab-num">3</span> SOP Tugas Akhir</button></li>
+      <li><button class="tab-btn" data-tab="sk"><span class="tab-num">4</span> SOP Skripsi</button></li>
+      <li><button class="tab-btn" data-tab="ck"><span class="tab-num">5</span> SOP Cuti Kuliah</button></li>
+    </ul>
+  </div>
+
+<!-- TAB: SOP Kerja Praktek - Isi Konten Masih Dummy -->
+  <div class="tab-panel active" id="tab-kp">
+    <div class="sop-card reveal">
+      <div class="sop-card-header-blue">
+        <div class="sop-header-meta">
+          <span class="sop-code-badge">SOP-IF-KP-001</span>
+        </div>
+        <div class="sop-header-title">SOP Kerja Praktek</div>
+        <div class="sop-header-desc">Panduan resmi pelaksanaan Kerja Praktek (KP) mulai dari pendaftaran, pelaksanaan di instansi mitra, hingga pengumpulan laporan akhir secara tertib dan terstandar.</div>
+      </div>
+      <div class="sop-body">
+        <div class="sop-block">
+          <div class="sop-block-label">Tujuan</div>
+          <p class="sop-block-text">SOP ini bertujuan memberikan panduan kepada mahasiswa dalam melaksanakan Kerja Praktek (KP) di instansi/perusahaan mitra, mulai dari pendaftaran hingga pengumpulan laporan akhir secara tertib dan terstandar.</p>
+        </div>
+        <div class="sop-two-col">
+          <div>
+            <div class="sop-block-label">Persyaratan</div>
+            <ul class="sop-list bullets">
+              <li>Telah menempuh minimal 100 SKS</li>
+              <li>IPK ≥ 2.00 (tidak dalam masa percobaan)</li>
+              <li>Lulus MK Penulisan Proposal Tugas Akhir (min. nilai C)</li>
+              <li>Lokasi KP disetujui pembimbing</li>
+              <li>Formulir pendaftaran (KP-IF-01) diisi online</li>
+              <li>Lampiran: Fotokopi KTM, LIRS, dan transkrip nilai terbaru</li>
+
+
+            </ul>
+          </div>
+          <div>
+            <div class="sop-block-label">Alur Prosedur</div>
+            <ul class="sop-list numbered">
+              <li>Mahasiswa mengajukan permohonan izin KP</li>
+              <li>Staf memverifikasi kelengkapan persyaratan akademik</li>
+              <li>Pembagian Dosen Pembimbing KP</li>
+              <li>Pelaksanaan, penyusunan laporan, dan bimbingan KP</li>
+              <li>Pengajuan dan seminar KP</li>
+              <li>Penilaian dan pengumpulan laporan akhir</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sop-staff-block">
+          <div class="sop-block-label">Staf Bertanggung Jawab</div>
+          <div class="sop-staff-pills">
+            <span class="sop-staff-pill">👤 Tuning Rahayu, S.Hat.</span>
+            <span class="sop-staff-pill">🎓 Koordinator KP</span>
+            <span class="sop-staff-pill">📌 Dosen Pembimbing KP</span>
+          </div>
+        </div>
+        <div class="sop-info-box">
+          <span class="iico">ℹ️</span>
+          <p class="sop-info-box-text"><strong>Informasi Tambahan:</strong> Mata Kuliah Kerja Praktik (KP) dapat diambil bersamaan dengan Tugas Akhir 1 (TA1) dan Tugas Akhir 2 (TA2) dalam semester yang sama. </p>
+        </div>
+      </div>
+      <div class="sop-card-footer">
+        <a href="https://drive.google.com/file/d/1WRmHLrn54G_bUSG22ITOp9y27dA22Eyj/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-preview"><i class="fa-solid fa-download"></i> Lihat SOP</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SOP Fakultas Teknik - Isi Konten Masih Dummy -->
+  <div class="tab-panel" id="tab-ft">
+    <div class="sop-card reveal">
+      <div class="sop-card-header-blue">
+        <div class="sop-header-meta">
+          <span class="sop-code-badge">SOP-FT-ADM-001</span>
+        </div>
+        <div class="sop-header-title">SOP Fakultas Teknik</div>
+        <div class="sop-header-desc">Prosedur administrasi umum di lingkungan Fakultas Teknik UNTAN: pengajuan surat keterangan, dispensasi, hingga perpindahan program studi.</div>
+      </div>
+      <div class="sop-body">
+        <div class="sop-block">
+          <div class="sop-block-label">Tujuan</div>
+          <p class="sop-block-text">SOP ini mengatur prosedur administrasi umum di lingkungan Fakultas Teknik UNTAN, meliputi pengajuan surat keterangan, permohonan dispensasi, hingga perpindahan program studi sesuai ketentuan yang berlaku.</p>
+        </div>
+        <div class="sop-two-col">
+          <div>
+            <div class="sop-block-label">Persyaratan</div>
+            <ul class="sop-list bullets">
+              <li>Kartu Tanda Mahasiswa (KTM) aktif</li>
+              <li>Kartu Rencana Studi (KRS) semester berjalan</li>
+              <li>Formulir permohonan yang telah diisi lengkap</li>
+              <li>Persetujuan dari dosen wali akademik</li>
+              <li>Dokumen pendukung sesuai jenis permohonan</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sop-block-label">Alur Prosedur</div>
+            <ul class="sop-list numbered">
+              <li>Mahasiswa mengambil formulir di loket administrasi</li>
+              <li>Mengisi dan melengkapi dokumen persyaratan</li>
+              <li>Mengajukan ke dosen wali untuk persetujuan awal</li>
+              <li>Menyerahkan berkas ke Staf Administrasi Fakultas</li>
+              <li>Menunggu proses verifikasi 1-3 hari kerja</li>
+              <li>Pengambilan dokumen yang telah diproses</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sop-staff-block">
+          <div class="sop-block-label">Staf Bertanggung Jawab</div>
+          <div class="sop-staff-pills">
+            <span class="sop-staff-pill">👤 Tuning Rahayu, S.Hat.</span>
+            <span class="sop-staff-pill">🏢 Staf TU Fakultas Teknik</span>
+            <span class="sop-staff-pill">📋 Wakil Dekan I</span>
+          </div>
+        </div>
+        <div class="sop-info-box">
+          <span class="iico">ℹ️</span>
+          <p class="sop-info-box-text"><strong>Informasi Tambahan:</strong> Seluruh pengajuan dokumen administrasi Fakultas Teknik wajib dilakukan melalui antrian resmi. Pengajuan mendadak tanpa prosedur tidak dapat dilayani.</p>
+        </div>
+      </div>
+      <div class="sop-card-footer">
+        <!-- KOSONG - Link Google Drive SOP akan diisi nanti -->
+        <a href="" target="_blank" rel="noopener noreferrer" class="btn-preview"><i class="fa-solid fa-download"></i> Lihat SOP </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SOP Tugas Akhir - Isi Konten Masih Dummy -->
+  <div class="tab-panel" id="tab-ta">
+    <div class="sop-card reveal">
+      <div class="sop-card-header-blue">
+        <div class="sop-header-meta">
+          <span class="sop-code-badge">SOP-IF-TA-001</span>
+        </div>
+        <div class="sop-header-title">SOP Tugas Akhir</div>
+        <div class="sop-header-desc">Mengatur seluruh tahapan proses pengerjaan Tugas Akhir: dari pengajuan judul, pembimbingan, seminar proposal, hingga penyerahan draft laporan akhir.</div>
+      </div>
+      <div class="sop-body">
+        <div class="sop-block">
+          <div class="sop-block-label">Tujuan</div>
+          <p class="sop-block-text">SOP ini mengatur seluruh tahapan proses pengerjaan Tugas Akhir mahasiswa Prodi Informatika UNTAN, mulai dari pengajuan judul, pembimbingan, hingga penyelesaian laporan akhir sebelum sidang skripsi.</p>
+        </div>
+        <div class="sop-two-col">
+          <div>
+            <div class="sop-block-label">Persyaratan</div>
+            <ul class="sop-list bullets">
+              <li>Telah lulus minimal 120 SKS</li>
+              <li>IPK minimal 2,00</li>
+              <li>Lulus mata kuliah Metodologi Penelitian</li>
+              <li>Telah menyelesaikan Kerja Praktek</li>
+              <li>Pengisian formulir pengajuan TA</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sop-block-label">Alur Prosedur</div>
+            <ul class="sop-list numbered">
+              <li>Pengajuan judul TA ke koordinator TA</li>
+              <li>Evaluasi dan persetujuan judul</li>
+              <li>Penentuan dosen pembimbing</li>
+              <li>Penyusunan proposal TA</li>
+              <li>Seminar proposal TA</li>
+              <li>Pelaksanaan penelitian dan bimbingan</li>
+              <li>Penyerahan draft laporan TA</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sop-staff-block">
+          <div class="sop-block-label">Staf Bertanggung Jawab</div>
+          <div class="sop-staff-pills">
+            <span class="sop-staff-pill">👤 Tuning Rahayu, S.Hut.</span>
+            <span class="sop-staff-pill">🎓 Dosen Pembimbing TA</span>
+            <span class="sop-staff-pill">📌 Tim Penguji</span>
+          </div>
+        </div>
+        <div class="sop-info-box">
+          <span class="iico">ℹ️</span>
+          <p class="sop-info-box-text"><strong>Informasi Tambahan:</strong> Mahasiswa diberi waktu maksimal 2 semester untuk menyelesaikan Tugas Akhir. Perpanjangan dapat dilakukan dengan persetujuan tertulis dari Kaprodi dan Pembimbing.</p>
+        </div>
+      </div>
+      <div class="sop-card-footer">
+        <!-- KOSONG - Link Google Drive SOP akan diisi nanti -->
+        <a href="" target="_blank" rel="noopener noreferrer" class="btn-preview"><i class="fa-solid fa-download"></i> Lihat SOP </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SOP Skripsi - Isi Konten Masih Dummy -->
+  <div class="tab-panel" id="tab-sk">
+    <div class="sop-card reveal">
+      <div class="sop-card-header-blue">
+        <div class="sop-header-meta">
+          <span class="sop-code-badge">SOP-IF-SKRIPSI-001</span>
+        </div>
+        <div class="sop-header-title">SOP Skripsi</div>
+        <div class="sop-header-desc">Tata cara penyelenggaraan ujian skripsi yang adil, terstandar, dan akuntabel — mulai dari pendaftaran sidang, revisi naskah, hingga yudisium dan penerbitan ijazah.</div>
+      </div>
+      <div class="sop-body">
+        <div class="sop-block">
+          <div class="sop-block-label">Tujuan</div>
+          <p class="sop-block-text">SOP Skripsi bertujuan mengatur tata cara penyelenggaraan ujian skripsi yang adil, terstandar, dan akuntabel bagi mahasiswa tingkat akhir Program Studi Informatika UNTAN, mulai dari pendaftaran sidang hingga yudisium.</p>
+        </div>
+        <div class="sop-two-col">
+          <div>
+            <div class="sop-block-label">Persyaratan</div>
+            <ul class="sop-list bullets">
+              <li>Seluruh SKS wajib (144 SKS) telah lulus</li>
+              <li>Naskah skripsi disetujui kedua pembimbing</li>
+              <li>Lembar persetujuan pembimbing bermaterai</li>
+              <li>Bukti bebas plagiasi (similarity &lt; 25%)</li>
+              <li>Surat bebas pustaka, keuangan, laboratorium</li>
+              <li>Pas foto resmi 4×6 cm (3 lembar)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sop-block-label">Alur Prosedur</div>
+            <ul class="sop-list numbered">
+              <li>Mahasiswa mendaftar sidang ke staf administrasi</li>
+              <li>Verifikasi kelengkapan berkas (maks. 2 hari)</li>
+              <li>Penetapan jadwal dan majelis penguji</li>
+              <li>Pelaksanaan ujian sidang skripsi</li>
+              <li>Revisi naskah berdasarkan catatan penguji</li>
+              <li>Pengumpulan naskah final + hardcover</li>
+              <li>Proses yudisium dan penerbitan ijazah</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sop-staff-block">
+          <div class="sop-block-label">Staf Bertanggung Jawab</div>
+          <div class="sop-staff-pills">
+            <span class="sop-staff-pill">👤 Tuning Rahayu, S.Hut.</span>
+            <span class="sop-staff-pill">🏛 Kaprodi Informatika</span>
+            <span class="sop-staff-pill">📌 Tim Penguji</span>
+          </div>
+        </div>
+        <div class="sop-info-box">
+          <span class="iico">ℹ️</span>
+          <p class="sop-info-box-text"><strong>Informasi Tambahan:</strong> Pendaftaran sidang skripsi dibuka setiap awal bulan. Mahasiswa yang tidak melengkapi berkas dalam tenggat harus mendaftar ulang pada periode berikutnya. Jadwal yudisium disampaikan melalui website resmi prodi dan grup pengumuman mahasiswa.</p>
+        </div>
+      </div>
+      <div class="sop-card-footer">
+        <!-- KOSONG - Link Google Drive SOP akan diisi nanti -->
+        <a href="" target="_blank" rel="noopener noreferrer" class="btn-preview"><i class="fa-solid fa-download"></i> Lihat SOP </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SOP Cuti Kuliah - Isi Konten Masih Dummy-->
+  <div class="tab-panel" id="tab-ck">
+    <div class="sop-card reveal">
+      <div class="sop-card-header-blue">
+        <div class="sop-header-meta">
+          <span class="sop-code-badge">SOP-IF-CUTI-001</span>
+        </div>
+        <div class="sop-header-title">SOP Cuti Kuliah</div>
+        <div class="sop-header-desc">Prosedur pengajuan cuti akademik bagi mahasiswa aktif yang memerlukan jeda dari perkuliahan, dengan tetap menjaga status kemahasiswaan yang sah.</div>
+      </div>
+      <div class="sop-body">
+        <div class="sop-block">
+          <div class="sop-block-label">Tujuan</div>
+          <p class="sop-block-text">SOP ini mengatur prosedur pengajuan cuti akademik bagi mahasiswa aktif yang memerlukan jeda dari kegiatan perkuliahan karena alasan yang dapat dipertanggungjawabkan, dengan tetap menjaga status kemahasiswaan.</p>
+        </div>
+        <div class="sop-two-col">
+          <div>
+            <div class="sop-block-label">Persyaratan</div>
+            <ul class="sop-list bullets">
+              <li>Telah menempuh minimal 2 semester aktif</li>
+              <li>Surat permohonan cuti bermaterai</li>
+              <li>Surat keterangan alasan cuti (medis, keluarga, dll.)</li>
+              <li>Bukti lunas pembayaran UKT semester terakhir</li>
+              <li>Persetujuan dosen wali dan Kaprodi</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sop-block-label">Alur Prosedur</div>
+            <ul class="sop-list numbered">
+              <li>Mengambil formulir cuti di administrasi prodi</li>
+              <li>Melengkapi dokumen persyaratan yang diwajibkan</li>
+              <li>Mendapat tanda tangan persetujuan dosen wali</li>
+              <li>Pengajuan berkas ke staf administrasi prodi</li>
+              <li>Proses persetujuan Kaprodi dan Dekan Fakultas</li>
+              <li>Penerbitan Surat Izin Cuti Akademik resmi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sop-staff-block">
+          <div class="sop-block-label">Staf Bertanggung Jawab</div>
+          <div class="sop-staff-pills">
+            <span class="sop-staff-pill">👤 Tuning Rahayu, S.Hut.</span>
+            <span class="sop-staff-pill">🏛 Kaprodi Informatika</span>
+            <span class="sop-staff-pill">🏢 TU Fakultas Teknik</span>
+          </div>
+        </div>
+        <div class="sop-info-box">
+          <span class="iico">ℹ️</span>
+          <p class="sop-info-box-text"><strong>Informasi Tambahan:</strong> Cuti akademik maksimal diberikan selama 2 semester berturut-turut dan tidak lebih dari 4 semester sepanjang studi. Pengajuan harus dilakukan sebelum masa pengisian KRS dimulai. Mahasiswa yang sedang cuti tetap berkewajiban membayar UKT sesuai ketentuan yang berlaku.</p>
+        </div>
+      </div>
+      <div class="sop-card-footer">
+        <!-- KOSONG - Link Google Drive SOP akan diisi nanti -->
+        <a href="" target="_blank" rel="noopener noreferrer" class="btn-preview"><i class="fa-solid fa-download"></i> Lihat SOP </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- Skrip di root: path relatif paling pendek untuk deploy satu folder tanpa struktur assets/. -->
+<script src="main.js"></script>
+</body>
+</html>
